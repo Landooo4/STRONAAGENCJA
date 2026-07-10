@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDIO — Agencja Marketingowa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- Zapobiega mruganiu przy zmianie motywu -->
+<script>
+  (function () {
+    var t = localStorage.getItem('studio-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ═══ NAV ════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation">
+    <div class="container nav-inner">
+
+      <a href="#" class="nav-brand">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span class="nav-brand-name">STUDIO</span>
+      </a>
+
+      <div class="nav-menu" role="list">
+        <a href="#uslugi"     class="nav-menu-link" role="listitem">usługi</a>
+        <a href="#zespol"     class="nav-menu-link" role="listitem">zespół</a>
+        <a href="#proces"     class="nav-menu-link" role="listitem">proces</a>
+        <a href="#realizacje" class="nav-menu-link" role="listitem">realizacje</a>
+        <a href="#opinie"     class="nav-menu-link" role="listitem">opinie</a>
+      </div>
+
+      <div class="nav-right">
+        <button class="theme-btn" id="themeBtn" aria-label="Włącz jasny motyw">
+          <!-- Słońce: widoczne w dark mode (kliknij → light) -->
+          <svg class="theme-icon active" id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 15zm8-5a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0118 10zM5 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 015 10zm9.657-5.657a.75.75 0 010 1.06l-1.06 1.06a.75.75 0 01-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zM6.464 14.596a.75.75 0 010-1.06l1.06-1.061a.75.75 0 011.06 1.06l-1.06 1.061a.75.75 0 01-1.06 0zM14.657 14.596a.75.75 0 01-1.06 0l-1.061-1.06a.75.75 0 111.06-1.06l1.061 1.06a.75.75 0 010 1.06zM6.464 5.403a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.06L6.464 6.464a.75.75 0 010-1.061zM10 7a3 3 0 100 6 3 3 0 000-6z"/>
+          </svg>
+          <!-- Księżyc: widoczny w light mode (kliknij → dark) -->
+          <svg class="theme-icon" id="iconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+          </svg>
+        </button>
+
+        <a href="#kontakt" class="grad-btn" id="nav-cta">
+          <span class="grad-btn-inner">Start projektu →</span>
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="aurora-orb aurora-orb-1"></div>
+      <div class="aurora-orb aurora-orb-2"></div>
+      <div class="aurora-orb aurora-orb-3"></div>
+      <div class="dot-grid"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-eyebrow" data-reveal>// Twój partner technologiczno-kreatywny</div>
+
+      <h1 class="hero-h1">
+        <span class="hero-h1-word" data-reveal>Marketing</span>
+        <br>
+        <span class="hero-h1-word" data-reveal>napędzany</span>
+        <br>
+        <span class="hero-h1-word gt gt-hero-1" data-reveal>kreacją</span>
+        <span class="hero-h1-word" data-reveal>&nbsp;i&nbsp;</span>
+        <span class="hero-h1-word gt gt-hero-2" data-reveal>danymi</span>
+      </h1>
+
+      <p class="hero-lead" data-reveal>
+        Łączymy strategię, design i performance, by każda złotówka budżetu pracowała na wynik.
+        Zero kompromisów między estetyką a skutecznością.
+      </p>
+
+      <div class="hero-actions" data-reveal>
+        <a href="#kontakt" class="grad-btn grad-btn--large" id="hero-cta">
+          <span class="grad-btn-inner">Umów bezpłatną konsultację</span>
+        </a>
+        <a href="#realizacje" class="ghost-btn">Zobacz realizacje</a>
+      </div>
+
+      <div class="hero-stats" data-reveal>
+        <div>
+          <span class="hero-stat-val" data-count="240" data-suffix="+">240+</span>
+          kampanii zrealizowanych
+        </div>
+        <div>
+          <span class="hero-stat-val" data-count="38" data-suffix="M+">38M+</span>
+          złotych przychodu dla klientów
+        </div>
+        <div>
+          <span class="hero-stat-val" data-count="97" data-suffix="%">97%</span>
+          klientów wraca do współpracy
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ═══════════════════════════════════════════════ -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Strategia · </span><span>Brand Identity · </span><span>Performance · </span>
+      <span>Social Media · </span><span>Content Marketing · </span><span>SEO/SEM · </span>
+      <span>E-commerce · </span><span>Analytics · </span><span>UX / CRO · </span>
+      <span>Video Production · </span>
+      <!-- duplikacja dla ciągłości pętli -->
+      <span>Strategia · </span><span>Brand Identity · </span><span>Performance · </span>
+      <span>Social Media · </span><span>Content Marketing · </span><span>SEO/SEM · </span>
+      <span>E-commerce · </span><span>Analytics · </span><span>UX / CRO · </span>
+      <span>Video Production · </span>
+    </div>
+  </div>
+
+  <!-- ═══ PARTNER, NIE PODWYKONAWCA ═══════════════════════════════ -->
+  <section class="section" id="partner">
+    <div class="container">
+      <div class="section-label" data-reveal>// jak działamy inaczej</div>
+      <h2 class="section-h2" data-reveal style="max-width:20ch;">
+        Nie pracujemy <span class="tf-strike">dla</span> firm — pracujemy <span class="gt gt-hero-1">z</span> firmami.
+      </h2>
+      <p class="section-lead" data-reveal>
+        Jesteśmy technologiczno-kreatywnym partnerem, a nie kolejnym podwykonawcą z listy zleceń.
+        Wchodzimy w Twój zespół, dzielimy odpowiedzialność za wynik i budujemy narzędzia, które zostają z Tobą na dłużej.
+      </p>
+
+      <div class="pillar-grid pillar-grid--3">
+        <div class="bento-card bento-card--bronze" data-tilt>
+          <div class="tilt-glow" aria-hidden="true"></div>
+          <div class="bento-icon bento-icon--bronze">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>
+          </div>
+          <h3 class="bento-h3">Wspólny zespół, nie zlecenie</h3>
+          <p class="bento-p">Rozliczamy się z wyników, nie z godzin. Twój sukces jest naszym celem, nie kolejną fakturą.</p>
+        </div>
+        <div class="bento-card bento-card--goldsoft" data-tilt>
+          <div class="tilt-glow" aria-hidden="true"></div>
+          <div class="bento-icon bento-icon--goldsoft">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg>
+          </div>
+          <h3 class="bento-h3">Kreacja i technologia pod jednym dachem</h3>
+          <p class="bento-p">Nie zlecamy wideo i AI na zewnątrz — projektujemy, kręcimy i wdrażamy sami, jeden zespół, jedna odpowiedzialność.</p>
+        </div>
+        <div class="bento-card bento-card--gold" data-tilt>
+          <div class="tilt-glow" aria-hidden="true"></div>
+          <div class="bento-icon bento-icon--gold">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.66-5.66M20 12a8 8 0 01-13.66 5.66"/><path d="M17 4v4h-4M7 20v-4h4"/></svg>
+          </div>
+          <h3 class="bento-h3">Partnerstwo, nie projekt na raz</h3>
+          <p class="bento-p">Zostajemy z Tobą po starcie kampanii — testujemy, iterujemy i skalujemy to, co działa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ USŁUGI — 4 FILARY ═════════════════════════════════════ -->
+  <section class="section section-services" id="uslugi">
+    <div class="container">
+      <div class="section-label" data-reveal>// czym się zajmujemy</div>
+      <h2 class="section-h2" data-reveal style="max-width:20ch; margin-bottom:52px;">
+        Cztery filary, jeden zespół od contentu po AI
+      </h2>
+
+      <!-- Filar 1 — Content & Social Media -->
+      <div class="pillar">
+        <div class="pillar-head" data-reveal>
+          <span class="pillar-num">01</span>
+          <h3 class="pillar-title">Content &amp; Social Media</h3>
+        </div>
+        <div class="pillar-grid">
+          <div class="bento-card bento-card--bronze" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--bronze">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c1-3.2 3.6-5 6.5-5s5.5 1.8 6.5 5"/></svg>
+            </div>
+            <h4 class="bento-h3">Zarządzanie profilami</h4>
+            <div class="tile-sub">Social Media Management</div>
+            <p class="bento-p">Kompleksowe prowadzenie kanałów marki, moderacja społeczności oraz projektowanie spójnej identyfikacji wizualnej.</p>
+          </div>
+          <div class="bento-card bento-card--goldsoft" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--goldsoft">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.3 9.3v5.4l4.4-2.7z" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h4 class="bento-h3">Produkcja krótkich form wideo</h4>
+            <div class="tile-sub">Short-form Video</div>
+            <p class="bento-p">Tworzenie angażujących materiałów typu Reels, TikTok oraz Shorts dopasowanych do algorytmów i trendów platform.</p>
+          </div>
+          <div class="bento-card bento-card--gold" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l6-3.4v12.8L7 15H4V9z"/><path d="M14 9.2c1.2 0 2.2 1.2 2.2 2.8s-1 2.8-2.2 2.8"/></svg>
+            </div>
+            <h4 class="bento-h3">Strategia komunikacji marki</h4>
+            <div class="tile-sub">&nbsp;</div>
+            <p class="bento-p">Tworzenie długoterminowych koncepcji kreatywnych, pozycjonowania marki na rynku oraz precyzyjne określanie grup docelowych.</p>
+          </div>
+          <div class="bento-card bento-card--mixed" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--mixed">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8 3v4M16 3v4"/><circle cx="8.2" cy="13.3" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="13.3" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.3" r="0.9" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h4 class="bento-h3">Planowanie operacyjne</h4>
+            <div class="tile-sub">Content Calendars</div>
+            <p class="bento-p">Budowanie harmonogramów publikacji oraz precyzyjnych kalendarzy treści w oparciu o analitykę i cele biznesowe.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filar 2 — Produkcja wideo -->
+      <div class="pillar">
+        <div class="pillar-head" data-reveal>
+          <span class="pillar-num">02</span>
+          <h3 class="pillar-title">Produkcja wideo</h3>
+        </div>
+        <div class="pillar-grid pillar-grid--3">
+          <div class="bento-card bento-card--bronze" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--bronze">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.6l1-3.8a1 1 0 011-.75h11l-1 4.55"/><rect x="4" y="9.6" width="16" height="9.4" rx="1.5"/><path d="M6 9.6l1.7-4.2M10.3 9.6l1.7-4.2M14.6 9.6l1.7-4.2"/></svg>
+            </div>
+            <h4 class="bento-h3">Kierownictwo produkcji</h4>
+            <div class="tile-sub">Pre-production</div>
+            <p class="bento-p">Przygotowanie scenariuszy, scenopisów oraz kompleksowa organizacja planów zdjęciowych.</p>
+          </div>
+          <div class="bento-card bento-card--goldsoft" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--goldsoft">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M8 7.5l1.6-2.3h4.8L16 7.5"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+            </div>
+            <h4 class="bento-h3">Realizacja nagrań</h4>
+            <div class="tile-sub">On-site Shooting</div>
+            <p class="bento-p">Profesjonalna produkcja wideo z dojazdem do klienta.</p>
+          </div>
+          <div class="bento-card bento-card--gold" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.3" cy="6.3" r="2"/><circle cx="6.3" cy="17.7" r="2"/><path d="M7.8 7.6L19 17.7M7.8 16.4L19 6.3"/></svg>
+            </div>
+            <h4 class="bento-h3">Postprodukcja &amp; Montaż</h4>
+            <div class="tile-sub">Video Editing</div>
+            <p class="bento-p">Profesjonalny montaż materiałów oraz implementacja dynamicznych napisów i efektów.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filar 3 — Technologia & AI -->
+      <div class="pillar">
+        <div class="pillar-head" data-reveal>
+          <span class="pillar-num">03</span>
+          <h3 class="pillar-title">Technologia &amp; AI</h3>
+        </div>
+        <div class="pillar-grid pillar-grid--3">
+          <div class="bento-card bento-card--bronze" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--bronze">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="1.8"/><circle cx="6" cy="17" r="1.8"/><circle cx="17" cy="12" r="2.2"/><path d="M7.6 7.8L15.2 11M7.6 16.2L15.2 13"/></svg>
+            </div>
+            <h4 class="bento-h3">Wdrożenia AI &amp; Automatyzacje</h4>
+            <div class="tile-sub">&nbsp;</div>
+            <p class="bento-p">Projektowanie i implementacja inteligentnych chatbotów, wirtualnych asystentów oraz dedykowanych botów wspierających obsługę klienta i sprzedaż.</p>
+          </div>
+          <div class="bento-card bento-card--goldsoft" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--goldsoft">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+            </div>
+            <h4 class="bento-h3">Dedykowane oprogramowanie</h4>
+            <div class="tile-sub">&nbsp;</div>
+            <p class="bento-p">Tworzenie personalizowanych aplikacji webowych i mobilnych oraz systemów automatyzujących procesy biznesowe.</p>
+          </div>
+          <div class="bento-card bento-card--gold" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17"/><circle cx="6.2" cy="7" r="0.6" fill="currentColor" stroke="none"/><circle cx="8.4" cy="7" r="0.6" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h4 class="bento-h3">Projektowanie stron WWW</h4>
+            <div class="tile-sub">&nbsp;</div>
+            <p class="bento-p">Tworzenie nowoczesnych, responsywnych stron internetowych optymalizowanych pod kątem konwersji i doświadczeń użytkownika.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filar 4 — Wizualizacje 3D & AI -->
+      <div class="pillar">
+        <div class="pillar-head" data-reveal>
+          <span class="pillar-num">04</span>
+          <h3 class="pillar-title">Wizualizacje 3D &amp; AI</h3>
+        </div>
+        <div class="pillar-grid">
+          <div class="bento-card bento-card--goldsoft bento-card--full" data-tilt>
+            <div class="tilt-glow" aria-hidden="true"></div>
+            <div class="bento-icon bento-icon--dim">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 4v9l-7 4-7-4v-9z"/><path d="M12 11.5l7-4M12 11.5l-7-4M12 11.5v9"/></svg>
+            </div>
+            <h4 class="bento-h3">Zaawansowane wizualizacje 3D &amp; Animacje przy pomocy AI</h4>
+            <div class="tile-sub">&nbsp;</div>
+            <p class="bento-p">Produkcja profesjonalnych animacji, renderów oraz interaktywnych wizualizacji architektonicznych i mieszkaniowych dla deweloperów oraz branży nieruchomości i nie tylko.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ PROCES ════════════════════════════════════════════════ -->
+  <section class="section" id="proces" style="padding-top:64px;">
+    <div class="container">
+      <div class="section-label" data-reveal>// jak działamy</div>
+      <h2 class="section-h2" data-reveal style="margin-bottom:64px;">Od briefu do wyników w 4 krokach</h2>
+
+      <div style="position:relative;">
+        <svg class="steps-svg" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#E5D3B3"/>
+              <stop offset="40%"  stop-color="#8A7551"/>
+              <stop offset="100%" stop-color="#EFE3CC"/>
+            </linearGradient>
+          </defs>
+          <line x1="35" y1="6" x2="1165" y2="6" stroke="rgba(229,211,179,0.14)" stroke-width="1.5"/>
+          <line class="beamline" x1="35" y1="6" x2="1165" y2="6"
+                stroke="url(#beamGrad)" stroke-width="2"
+                stroke-dasharray="260 1000" stroke-dashoffset="0"/>
+        </svg>
+
+        <div class="steps-grid">
+          <div class="step">
+            <span class="step-node step-node--1"></span>
+            <div class="step-num">01</div>
+            <h3 class="step-h3">Discovery</h3>
+            <p class="step-p">Poznajemy markę, cele i grupę docelową. Audyt dotychczasowych treści oraz benchmark konkurencji.</p>
+          </div>
+          <div class="step">
+            <span class="step-node step-node--2"></span>
+            <div class="step-num">02</div>
+            <h3 class="step-h3">Strategia</h3>
+            <p class="step-p">Plan treści, dobór formatów — wideo, social, AI, 3D — oraz harmonogram produkcji na kolejne miesiące.</p>
+          </div>
+          <div class="step">
+            <span class="step-node step-node--3"></span>
+            <div class="step-num">03</div>
+            <h3 class="step-h3">Produkcja</h3>
+            <p class="step-p">Realizacja nagrań i montaż, wdrożenia AI i automatyzacji, budowa stron/aplikacji oraz wizualizacji 3D.</p>
+          </div>
+          <div class="step">
+            <span class="step-node step-node--4"></span>
+            <div class="step-num">04</div>
+            <h3 class="step-h3">Optymalizacja</h3>
+            <p class="step-p">Cotygodniowy przegląd wyników, iteracje treści i narzędzi, skalowanie tego, co działa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LICZNIKI ══════════════════════════════════════════════ -->
+  <section class="section" style="padding-top:32px;">
+    <div class="container">
+      <div class="section-label" data-reveal>// nasze liczby</div>
+      <h2 class="section-h2" data-reveal style="margin-bottom:48px;">Wyniki, które mówią same za siebie</h2>
+
+      <div class="metrics-grid">
+        <div class="metric-border metric-border--1" data-reveal>
+          <div class="metric-inner">
+            <div class="metric-count gt gt-count-1" data-count="240" data-suffix="+">0+</div>
+            <div class="metric-label">Kampanii zrealizowanych</div>
+          </div>
+        </div>
+        <div class="metric-border metric-border--2" data-reveal>
+          <div class="metric-inner">
+            <div class="metric-count gt gt-count-2" data-count="38" data-suffix="M+">0M+</div>
+            <div class="metric-label">Złotych przychodu dla klientów</div>
+          </div>
+        </div>
+        <div class="metric-border metric-border--3" data-reveal>
+          <div class="metric-inner">
+            <div class="metric-count gt gt-count-3" data-count="97" data-suffix="%">0%</div>
+            <div class="metric-label">Wskaźnik retencji klientów</div>
+          </div>
+        </div>
+        <div class="metric-border metric-border--4" data-reveal>
+          <div class="metric-inner">
+            <div class="metric-count gt gt-count-2" data-count="4.8" data-suffix="x">0x</div>
+            <div class="metric-label">Średni ROAS na kampaniach e-comm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ REALIZACJE ════════════════════════════════════════════ -->
+  <section class="section" id="realizacje">
+    <div class="container">
+      <div class="section-label" data-reveal>// case studies</div>
+      <h2 class="section-h2" data-reveal style="margin-bottom:48px;">Wybrane realizacje</h2>
+
+      <div class="cases-grid">
+        <div class="case-card case-card--1" data-reveal>
+          <div class="case-spot" aria-hidden="true"></div>
+          <div class="case-visual">[ projekt 01 ]</div>
+          <div class="case-body">
+            <div class="case-tags-row">
+              <span class="case-tag">e-commerce</span>
+              <span class="case-tag">Meta Ads</span>
+            </div>
+            <h3 class="case-h3">Modivo — skalowanie kampanii</h3>
+            <div class="case-result gt gt-case-1">+340% przychodu YoY</div>
+          </div>
+        </div>
+
+        <div class="case-card case-card--2" data-reveal>
+          <div class="case-spot" aria-hidden="true"></div>
+          <div class="case-visual">[ projekt 02 ]</div>
+          <div class="case-body">
+            <div class="case-tags-row">
+              <span class="case-tag">B2B SaaS</span>
+              <span class="case-tag">Content</span>
+            </div>
+            <h3 class="case-h3">LiveChat — content &amp; SEO</h3>
+            <div class="case-result gt gt-case-2">−62% CPA organiczna</div>
+          </div>
+        </div>
+
+        <div class="case-card case-card--3" data-reveal>
+          <div class="case-spot" aria-hidden="true"></div>
+          <div class="case-visual">[ projekt 03 ]</div>
+          <div class="case-body">
+            <div class="case-tags-row">
+              <span class="case-tag">D2C brand</span>
+              <span class="case-tag">TikTok</span>
+            </div>
+            <h3 class="case-h3">Yope — wejście na rynek EU</h3>
+            <div class="case-result gt gt-case-3">6.2× ROAS w 3 miesiące</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ZESPÓŁ — DRZEWO KOMPETENCJI ═══════════════════════════ -->
+  <section class="section" id="zespol">
+    <div class="container">
+      <div class="section-label" data-reveal>// zespół</div>
+      <h2 class="section-h2" data-reveal style="max-width:22ch;">Poznaj nasz zespół</h2>
+      <p class="section-lead" data-reveal>Jeden pień, dwie gałęzie — kreacja i technologia napędzane przez tych samych ludzi.</p>
+
+      <div class="tech-tree" data-reveal>
+
+        <div class="tt-root">
+          <span class="tt-root-dot" aria-hidden="true"></span>
+          <span class="tt-root-label">STUDIO</span>
+        </div>
+
+        <div class="tt-fork" aria-hidden="true"></div>
+
+        <div class="tt-branches">
+
+          <div class="tt-branch">
+            <div class="tt-branch-stem" aria-hidden="true"></div>
+            <div class="tt-branch-head">
+              <span class="tt-branch-num">01</span>
+              <h3 class="tt-branch-title">Kreacja &amp; Produkcja</h3>
+            </div>
+
+            <div class="tt-members">
+
+              <div class="tt-member">
+                <div class="tt-node">
+                  <div class="tt-photo-frame">
+                    <img src="images/team/piotr-pawlak-crop.jpg" alt="Piotr Pawlak — Co-founder" class="tt-photo">
+                  </div>
+                </div>
+                <div class="tt-card">
+                  <h4 class="team-name">Piotr Pawlak</h4>
+                  <div class="team-role">Co-founder</div>
+                  <p class="team-desc">Reżyser i twórca wideo łączący warsztat grafika z instynktem do viralowego contentu. Jako twórca internetowy (@piotrekk_pepe) wygenerował ponad 42 mln wyświetleń. W agencji odpowiada za realizację wideo, reżyserię i postprodukcję.</p>
+                </div>
+              </div>
+
+              <div class="tt-member">
+                <div class="tt-node">
+                  <div class="tt-photo-frame">
+                    <!-- Testowe zdjęcie (tymczasowe, to samo dla wszystkich) — podmień na docelowe zdjęcie osoby -->
+                    <img src="images/team/test-photo-crop.jpg" alt="Mateusz Sulczyński — Video Creator" class="tt-photo">
+                  </div>
+                </div>
+                <div class="tt-card">
+                  <h4 class="team-name">Mateusz Sulczyński</h4>
+                  <!-- TODO: potwierdzić rolę z klientem -->
+                  <div class="team-role">Video Creator</div>
+                  <p class="team-desc">Część zespołu wideo, odpowiedzialny za realizację i produkcję materiałów, które mają się wyróżnić w feedzie.</p>
+                </div>
+              </div>
+
+              <div class="tt-member">
+                <div class="tt-node">
+                  <div class="tt-photo-frame">
+                    <!-- Testowe zdjęcie (tymczasowe, to samo dla wszystkich) — podmień na docelowe zdjęcie osoby -->
+                    <img src="images/team/test-photo-crop.jpg" alt="Paulina Bednarek — Koordynatorka produkcji" class="tt-photo">
+                  </div>
+                </div>
+                <div class="tt-card">
+                  <h4 class="team-name">Paulina Bednarek</h4>
+                  <!-- TODO: potwierdzić rolę z klientem -->
+                  <div class="team-role">Koordynatorka produkcji</div>
+                  <p class="team-desc">Odpowiada za organizację i harmonogramy nagrań — dzięki niej cała machina produkcyjna działa jak w zegarku.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="tt-branch">
+            <div class="tt-branch-stem" aria-hidden="true"></div>
+            <div class="tt-branch-head">
+              <span class="tt-branch-num">02</span>
+              <h3 class="tt-branch-title">Technologia &amp; AI</h3>
+            </div>
+
+            <div class="tt-members">
+
+              <div class="tt-member">
+                <div class="tt-node">
+                  <div class="tt-photo-frame">
+                    <img src="images/team/piotr-brukwicki.jpeg" alt="Piotr Brukwicki — AI Developer" class="tt-photo">
+                  </div>
+                </div>
+                <div class="tt-card">
+                  <h4 class="team-name">Piotr Brukwicki</h4>
+                  <!-- TODO: potwierdzić rolę z klientem -->
+                  <div class="team-role">AI Developer</div>
+                  <p class="team-desc">Odpowiada za projektowanie i wdrażanie aplikacji AI oraz automatyzacji, które zamieniają procesy marketingowe w konkretne, działające narzędzia.</p>
+                </div>
+              </div>
+
+              <div class="tt-member">
+                <div class="tt-node">
+                  <div class="tt-photo-frame">
+                    <img src="images/team/tymoteusz-wojtkowiak.jpeg" alt="Tymoteusz Wojtkowiak — AI Developer" class="tt-photo">
+                  </div>
+                </div>
+                <div class="tt-card">
+                  <h4 class="team-name">Tymoteusz Wojtkowiak</h4>
+                  <!-- TODO: potwierdzić rolę z klientem -->
+                  <div class="team-role">AI Developer</div>
+                  <p class="team-desc">Współtworzy warstwę technologiczną agencji — aplikacje i automatyzacje oparte na AI, które napędzają produkcję contentu i obsługę klienta.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LIVE DEMO ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label" data-reveal>// jak to wygląda w praktyce</div>
+      <h2 class="section-h2" data-reveal style="margin-bottom:48px;">Transparentność na każdym etapie</h2>
+
+      <div class="demo-grid">
+        <!-- Terminal zawsze ciemny -->
+        <div class="terminal" data-reveal>
+          <div class="terminal-header">
+            <span class="terminal-dot terminal-dot--1"></span>
+            <span class="terminal-dot terminal-dot--2"></span>
+            <span class="terminal-dot terminal-dot--3"></span>
+            <span class="terminal-title">studio-analytics — kampania Modivo Q4</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="term-prompt">studio</span><span class="term-sep">@</span><span class="term-cmd">dashboard</span><span class="term-sep"> ~ $</span> <span>audit --campaign q4-modivo</span></div>
+            <div><span class="term-ok">✓</span> <span class="term-ok-note">Pobrano dane z 3 platform...</span></div>
+            <div><span class="term-arrow">→</span> <span>Meta Ads: ROAS 6.2x (+18% MoM)</span></div>
+            <div><span class="term-arrow">→</span> <span>Google Ads: CPC −34% po optymalizacji</span></div>
+            <div><span class="term-arrow">→</span> <span>TikTok: CTR 4.7% (benchmark: 1.2%)</span></div>
+            <div><span class="term-ok">✓</span> <span class="term-ok-note">Raport gotowy · wysyłam na mail</span></div>
+            <div><span class="term-prompt">studio</span><span class="term-sep">@</span><span class="term-cmd">dashboard</span><span class="term-sep"> ~ $</span> <span class="term-cursor"></span></div>
+          </div>
+        </div>
+
+        <!-- Dashboard zmienia kolor z motywem -->
+        <div class="dashboard" data-reveal>
+          <div class="dashboard-header">
+            <span class="dashboard-label">// ROAS 30 DNI</span>
+            <span class="dashboard-roas gt gt-roas">6.2×</span>
+          </div>
+          <div class="bars-wrap" aria-label="Wykres ROAS w czasie">
+            <div class="bar bar--1" style="height:55%"></div>
+            <div class="bar bar--2" style="height:70%"></div>
+            <div class="bar bar--3" style="height:62%"></div>
+            <div class="bar bar--4" style="height:85%"></div>
+            <div class="bar bar--5" style="height:78%"></div>
+            <div class="bar bar--6" style="height:100%"></div>
+          </div>
+          <div class="dashboard-note">Tydzień 1–6 · Meta Ads + Google · model atrybucji: 7-dniowy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ OPINIE ════════════════════════════════════════════════ -->
+  <section class="section" id="opinie">
+    <div class="container">
+      <div class="section-label" data-reveal>// co mówią klienci</div>
+      <h2 class="section-h2" data-reveal style="margin-bottom:48px;">Sprawdź, dlaczego wracają</h2>
+
+      <div class="testi-grid">
+        <div class="testi-border testi-border--1" data-reveal>
+          <div class="testi-inner">
+            <p class="testi-quote">"STUDIO nie tylko uruchamia kampanie — oni rozumieją biznes. Pierwszy raz od lat mam poczucie, że agencja gra w tej samej drużynie co ja."</p>
+            <div class="testi-author">
+              <div class="testi-avatar testi-avatar--1"></div>
+              <div>
+                <div class="testi-name">Katarzyna Nowak</div>
+                <div class="testi-role">CMO · Modivo S.A.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-border testi-border--2" data-reveal>
+          <div class="testi-inner">
+            <p class="testi-quote">"Transparentność na poziomie, jakiego jeszcze nie widziałem. Każda złotówka ma uzasadnienie. ROI po kwartale przekroczył nasze najśmielsze prognozy."</p>
+            <div class="testi-author">
+              <div class="testi-avatar testi-avatar--2"></div>
+              <div>
+                <div class="testi-name">Marcin Kowalczyk</div>
+                <div class="testi-role">Założyciel · Yope Natural</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-border testi-border--3" data-reveal>
+          <div class="testi-inner">
+            <p class="testi-quote">"Dzięki strategii content i SEO organika stała się naszym największym kanałem. Minus 62% CPA i rośniemy dalej. Polecam bez zastrzeżeń."</p>
+            <div class="testi-author">
+              <div class="testi-avatar testi-avatar--3"></div>
+              <div>
+                <div class="testi-name">Anna Wiśniewska</div>
+                <div class="testi-role">Head of Growth · LiveChat</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA FINAŁ (always dark) ══════════════════════════════ -->
+  <section class="cta-section always-dark" id="kontakt">
+    <div class="container">
+      <div class="cta-card" data-reveal>
+        <div class="cta-orb-wrap" aria-hidden="true">
+          <div class="cta-orb cta-orb--1"></div>
+          <div class="cta-orb cta-orb--2"></div>
+          <div class="cta-orb cta-orb--3"></div>
+        </div>
+        <div class="cta-inner">
+          <div class="cta-eyebrow">// czas na ruch</div>
+          <h2 class="cta-h2">
+            Zacznijmy robić<br>
+            <span class="gt gt-cta">to, co działa</span>
+          </h2>
+          <p class="cta-lead">
+            Pierwsza konsultacja bez zobowiązań. Wypełnij krótki formularz —
+            odezwiemy się w ciągu 24h, żeby umówić rozmowę.
+          </p>
+
+          <!-- TODO: podłącz realną wysyłkę formularza (np. Formspree, własny backend, e-mail API).
+               Obecnie formularz tylko waliduje pola i pokazuje komunikat sukcesu w przeglądarce,
+               bez faktycznego wysłania danych gdziekolwiek. -->
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cf-name">Imię i nazwisko *</label>
+                <input type="text" id="cf-name" name="name" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="cf-email">Adres e-mail *</label>
+                <input type="email" id="cf-email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cf-phone">Telefon</label>
+                <input type="tel" id="cf-phone" name="phone" autocomplete="tel">
+              </div>
+              <div class="form-field">
+                <label for="cf-company">Nazwa firmy</label>
+                <input type="text" id="cf-company" name="company" autocomplete="organization">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="cf-interest">Czym jesteś zainteresowany?</label>
+              <select id="cf-interest" name="interest">
+                <option value="">Wybierz obszar</option>
+                <option value="content-social">Content &amp; Social Media</option>
+                <option value="video">Produkcja wideo</option>
+                <option value="tech-ai">Technologia &amp; AI</option>
+                <option value="3d-ai">Wizualizacje 3D &amp; AI</option>
+                <option value="other">Jeszcze nie wiem / coś innego</option>
+              </select>
+            </div>
+            <div class="form-field" id="cf-other-wrap" hidden>
+              <label for="cf-other">Doprecyzuj, o co chodzi</label>
+              <input type="text" id="cf-other" name="interest_other">
+            </div>
+            <div class="form-field">
+              <label for="cf-message">Opowiedz nam krótko o projekcie *</label>
+              <textarea id="cf-message" name="message" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="grad-btn grad-btn--cta form-submit" id="cta-final">
+              <span class="grad-btn-inner">Wyślij zgłoszenie →</span>
+            </button>
+          </form>
+
+          <div class="form-success" id="contact-success" hidden>
+            <div class="form-success-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+            </div>
+            <h3 class="form-success-title">Dziękujemy!</h3>
+            <p class="form-success-text">Otrzymaliśmy Twoje zgłoszenie — skontaktujemy się w ciągu 24h, żeby umówić bezpłatną konsultację.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER (always dark) ══════════════════════════════════ -->
+  <footer class="footer always-dark" role="contentinfo">
+    <div class="footer-gradient-line" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <span class="footer-brand-dot" aria-hidden="true"></span>
+            <span class="footer-brand-name">STUDIO</span>
+          </div>
+          <p class="footer-brand-desc">
+            Agencja marketingowa łącząca strategię, kreację i performance.
+            Warszawa · praca zdalna z całą Polską.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Usługi</div>
+          <div class="footer-col-links">
+            <a href="#uslugi" class="footer-link">Content &amp; Social Media</a>
+            <a href="#uslugi" class="footer-link">Produkcja wideo</a>
+            <a href="#uslugi" class="footer-link">Technologia &amp; AI</a>
+            <a href="#uslugi" class="footer-link">Wizualizacje 3D &amp; AI</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Firma</div>
+          <div class="footer-col-links">
+            <a href="#zespol"     class="footer-link">Zespół</a>
+            <a href="#realizacje" class="footer-link">Realizacje</a>
+            <a href="#opinie"     class="footer-link">Opinie</a>
+            <a href="#proces"     class="footer-link">Jak działamy</a>
+            <a href="#kontakt"    class="footer-link">Kontakt</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Kontakt</div>
+          <div class="footer-contact">
+            <span>studio@przykład.pl</span>
+            <span>+48 22 000 00 00</span>
+            <span>Warszawa, ul. Marmurowa 14</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 STUDIO. Wszelkie prawa zastrzeżone.</span>
+        <span>Polityka prywatności · Regulamin</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-wrap -->
+
+
+<script>
+/* ═════════════════════════════════════════════════════════════
+   STUDIO Landing — vanilla JS
+   ═════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ── PRZEŁĄCZNIK MOTYWU ─────────────────────────────────── */
+  const root     = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const iconSun  = document.getElementById('iconSun');
+  const iconMoon = document.getElementById('iconMoon');
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    localStorage.setItem('studio-theme', t);
+    iconSun.classList.toggle('active',  t === 'dark');
+    iconMoon.classList.toggle('active', t === 'light');
+    themeBtn.setAttribute('aria-label',
+      t === 'dark' ? 'Włącz jasny motyw' : 'Włącz ciemny motyw'
+    );
+  }
+
+  applyTheme(root.getAttribute('data-theme') || 'dark');
+
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+
+  /* ── SCROLL REVEAL ──────────────────────────────────────── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.style.transitionDelay = `${el.dataset.revealDelay || 0}ms`;
+      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+      el.style.opacity    = '1';
+      el.style.transform  = 'translateY(0)';
+      revealObserver.unobserve(el);
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+    el.style.opacity   = '0';
+    el.style.transform = 'translateY(20px)';
+    el.dataset.revealDelay = Math.min(i % 4, 3) * 80;
+    revealObserver.observe(el);
+  });
+
+
+  /* ── COUNT-UP ───────────────────────────────────────────── */
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el     = entry.target;
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const start  = performance.now();
+      const dur    = 1600;
+      const isDecimal = String(target).includes('.');
+
+      (function tick(now) {
+        const p    = Math.min((now - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = (isDecimal ? (target * ease).toFixed(1) : Math.round(target * ease)) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(performance.now());
+
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+
+  /* ── 3D TILT ────────────────────────────────────────────── */
+  if (window.matchMedia('(hover: hover)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      const glow = card.querySelector('.tilt-glow');
+
+      card.addEventListener('mousemove', e => {
+        const r   = card.getBoundingClientRect();
+        const dx  = ((e.clientX - r.left) / r.width  - 0.5) * 18;
+        const dy  = ((e.clientY - r.top)  / r.height - 0.5) * 18;
+        card.style.transform =
+          `perspective(700px) rotateX(${-dy}deg) rotateY(${dx}deg) scale(1.02)`;
+        if (glow) {
+          const gx = ((e.clientX - r.left) / r.width  * 100).toFixed(1);
+          const gy = ((e.clientY - r.top)  / r.height * 100).toFixed(1);
+          glow.style.background =
+            `radial-gradient(240px circle at ${gx}% ${gy}%, var(--tilt-glow-c), transparent 75%)`;
+          glow.style.opacity = '1';
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        if (glow) glow.style.opacity = '0';
+      });
+    });
+  }
+
+
+  /* ── SPOTLIGHT na realizacjach ──────────────────────────── */
+  document.querySelectorAll('.case-card').forEach(card => {
+    const spot = card.querySelector('.case-spot');
+    if (!spot) return;
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width  * 100).toFixed(1);
+      const y = ((e.clientY - r.top)  / r.height * 100).toFixed(1);
+      spot.style.background =
+        `radial-gradient(200px circle at ${x}% ${y}%, var(--spot-c), transparent 70%)`;
+      spot.style.opacity = '1';
+    });
+    card.addEventListener('mouseleave', () => { spot.style.opacity = '0'; });
+  });
+
+
+  /* ── FORMULARZ KONTAKTOWY ───────────────────────────────── */
+  const contactForm    = document.getElementById('contact-form');
+  const contactSuccess = document.getElementById('contact-success');
+
+  const interestSelect = document.getElementById('cf-interest');
+  const otherWrap       = document.getElementById('cf-other-wrap');
+  const otherInput      = document.getElementById('cf-other');
+
+  if (interestSelect && otherWrap) {
+    interestSelect.addEventListener('change', () => {
+      const isOther = interestSelect.value === 'other';
+      otherWrap.hidden = !isOther;
+      if (isOther) {
+        otherInput.focus();
+      } else {
+        otherInput.value = '';
+      }
+    });
+  }
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+      // TODO: tu podłączyć realną wysyłkę (fetch do backendu / Formspree / itp.)
+      contactForm.hidden = true;
+      contactSuccess.hidden = false;
+    });
+  }
+
+
+  /* ── MAGNETIC CTA BUTTONS ───────────────────────────────── */
+  ['nav-cta', 'hero-cta', 'cta-final'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener('mousemove', e => {
+      const r  = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width  / 2) * 0.22;
+      const dy = (e.clientY - r.top  - r.height / 2) * 0.22;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      btn.style.boxShadow = '0 0 44px rgba(138,117,81,0.65)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+      btn.style.boxShadow = '';
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
