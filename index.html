@@ -682,10 +682,13 @@
             odezwiemy się w ciągu 24h, żeby umówić rozmowę.
           </p>
 
-          <!-- TODO: podłącz realną wysyłkę formularza (np. Formspree, własny backend, e-mail API).
-               Obecnie formularz tylko waliduje pola i pokazuje komunikat sukcesu w przeglądarce,
-               bez faktycznego wysłania danych gdziekolwiek. -->
+          <!-- Wysyłka przez FormSubmit.co (bez backendu) na piotr@sm-scalepartner.com.
+               Przy pierwszym zgłoszeniu FormSubmit wyśle na tę skrzynkę jednorazowy e-mail
+               z prośbą o potwierdzenie aktywacji — bez tego kroku maile nie będą dochodzić. -->
           <form class="contact-form" id="contact-form" novalidate>
+            <input type="hidden" name="_subject" value="Nowe zgłoszenie z formularza — STUDIO">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
             <div class="form-row">
               <div class="form-field">
                 <label for="cf-name">Imię i nazwisko *</label>
@@ -726,6 +729,33 @@
               <textarea id="cf-message" name="message" rows="4" required></textarea>
             </div>
 
+            <div class="form-consent">
+              <label class="form-checkbox-label">
+                <input type="checkbox" id="cf-consent" name="consent" value="Wyrażam zgodę" required>
+                <span>
+                  Wyrażam zgodę na przetwarzanie moich danych osobowych podanych w formularzu w celu udzielenia odpowiedzi na moje zapytanie.
+                  Zapoznałem/am się z <button type="button" class="consent-link" id="consent-link">klauzulą informacyjną</button>. *
+                </span>
+              </label>
+
+              <details class="consent-details" id="consent-details">
+                <summary>Klauzula informacyjna (RODO)</summary>
+                <!-- TODO: uzupełnić adres e-mail administratora danych po "e-mail:" poniżej -->
+                <p>
+                  Administratorem Twoich danych osobowych jest „AJP" Spółka z ograniczoną odpowiedzialnością z siedzibą przy
+                  ul. Reja 5 lok. 3, 60-826 Poznań, Polska, NIP 7811748569, e-mail: [uzupełnij adres kontaktowy].
+                  Dane podane w formularzu przetwarzamy w celu udzielenia odpowiedzi na Twoje zapytanie oraz ewentualnego dalszego
+                  kontaktu w tej sprawie — na podstawie art. 6 ust. 1 lit. a RODO (Twoja zgoda) oraz art. 6 ust. 1 lit. f RODO
+                  (nasz prawnie uzasadniony interes polegający na obsłudze korespondencji). Podanie danych jest dobrowolne, ale
+                  niezbędne do udzielenia odpowiedzi. Dane przechowujemy przez czas niezbędny do obsługi zapytania, a następnie
+                  przez okres przedawnienia ewentualnych roszczeń. Masz prawo do dostępu do swoich danych, ich sprostowania,
+                  usunięcia, ograniczenia przetwarzania, przenoszenia, wniesienia sprzeciwu oraz cofnięcia zgody w dowolnym
+                  momencie (co nie wpływa na zgodność z prawem przetwarzania sprzed cofnięcia). Przysługuje Ci też prawo
+                  wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. Szczegóły znajdziesz w naszej Polityce prywatności.
+                </p>
+              </details>
+            </div>
+
             <button type="submit" class="grad-btn grad-btn--cta form-submit" id="cta-final">
               <span class="grad-btn-inner">Wyślij zgłoszenie →</span>
             </button>
@@ -738,6 +768,11 @@
             <h3 class="form-success-title">Dziękujemy!</h3>
             <p class="form-success-text">Otrzymaliśmy Twoje zgłoszenie — skontaktujemy się w ciągu 24h, żeby umówić bezpłatną konsultację.</p>
           </div>
+
+          <p class="form-error" id="contact-error" hidden>
+            Coś poszło nie tak i zgłoszenie nie zostało wysłane. Spróbuj ponownie albo napisz bezpośrednio na
+            <a href="mailto:piotr@sm-scalepartner.com">piotr@sm-scalepartner.com</a>.
+          </p>
         </div>
       </div>
     </div>
@@ -926,6 +961,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── FORMULARZ KONTAKTOWY ───────────────────────────────── */
   const contactForm    = document.getElementById('contact-form');
   const contactSuccess = document.getElementById('contact-success');
+  const contactError   = document.getElementById('contact-error');
 
   const interestSelect = document.getElementById('cf-interest');
   const otherWrap       = document.getElementById('cf-other-wrap');
@@ -943,16 +979,46 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const consentLink    = document.getElementById('consent-link');
+  const consentDetails = document.getElementById('consent-details');
+
+  if (consentLink && consentDetails) {
+    consentLink.addEventListener('click', () => {
+      consentDetails.open = true;
+      consentDetails.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
   if (contactForm) {
+    const submitBtn    = contactForm.querySelector('button[type="submit"] .grad-btn-inner');
+    const submitLabel  = submitBtn ? submitBtn.textContent : '';
+
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!contactForm.checkValidity()) {
         contactForm.reportValidity();
         return;
       }
-      // TODO: tu podłączyć realną wysyłkę (fetch do backendu / Formspree / itp.)
-      contactForm.hidden = true;
-      contactSuccess.hidden = false;
+
+      contactError.hidden = true;
+      contactForm.querySelector('button[type="submit"]').disabled = true;
+      if (submitBtn) submitBtn.textContent = 'Wysyłanie…';
+
+      fetch('https://formsubmit.co/ajax/piotr@sm-scalepartner.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+      })
+        .then(res => { if (!res.ok) throw new Error('Wysyłka nie powiodła się'); return res.json(); })
+        .then(() => {
+          contactForm.hidden = true;
+          contactSuccess.hidden = false;
+        })
+        .catch(() => {
+          contactForm.querySelector('button[type="submit"]').disabled = false;
+          if (submitBtn) submitBtn.textContent = submitLabel;
+          contactError.hidden = false;
+        });
     });
   }
 
